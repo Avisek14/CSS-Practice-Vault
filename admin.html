@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Portal — CSS Practice Vault</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0f'/%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%237c6af7' opacity='0.15' stroke='%237c6af7' stroke-width='1.5'/%3E%3Ctext x='32' y='28' text-anchor='middle' font-size='14' font-weight='700' fill='%237c6af7' font-family='monospace'%3ECSS%3C/text%3E%3Cline x1='14' y1='33' x2='50' y2='33' stroke='%232a2a3a' stroke-width='1'/%3E%3Crect x='20' y='38' width='24' height='16' rx='4' fill='none' stroke='%234fddaa' stroke-width='2'/%3E%3Cpath d='M24 38 L24 32 Q24 26 32 26 Q40 26 40 32 L40 38' fill='none' stroke='%234fddaa' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='2.5' fill='%234fddaa'/%3E%3Ccircle cx='50' cy='14' r='4' fill='%23f7c948'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ── ADMIN-ONLY STYLES ── */
+  .admin-header {
+    position: relative;
+    z-index: 10;
+    padding: 50px 40px 30px;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .admin-header-left .header-tag { margin-bottom: 12px; }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* TABS */
+  .admin-tabs {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 0 auto 30px;
+    padding: 0 40px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .tab-btn {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ADMIN MAIN CONTENT */
+  .admin-main {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* TAB PANELS */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* FORM CARD */
+  .form-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px;
+    margin-bottom: 30px;
+  }
+
+  .form-card-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .form-card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  /* FORM ELEMENTS */
+  .form-row {
+    margin-bottom: 18px;
+  }
+
+  .form-row label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .form-row input[type="text"],
+  .form-row select,
+  .form-row textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .form-row textarea {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    min-height: 90px;
+  }
+
+  .form-row input:focus,
+  .form-row select:focus,
+  .form-row textarea:focus { border-color: var(--accent); }
+
+  .form-row input::placeholder,
+  .form-row textarea::placeholder { color: var(--muted); }
+
+  .form-row select option { background: var(--card); }
+
+  /* TWO COL */
+  .form-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) { .form-two-col { grid-template-columns: 1fr; } }
+
+  /* HIGHLIGHT ROWS (correct / wrong / rule / tip / text / calc / label) */
+  .highlight-inputs-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 22px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .highlight-inputs-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .highlight-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .highlight-type-select {
+    width: 140px;
+    flex-shrink: 0;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .highlight-type-select:focus { border-color: var(--accent); }
+  .highlight-type-select option { background: var(--card); }
+
+  .highlight-text-input {
+    flex: 1;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    resize: vertical;
+    min-height: 42px;
+    transition: border-color 0.2s;
+  }
+
+  .highlight-text-input:focus { border-color: var(--accent); }
+  .highlight-text-input::placeholder { color: var(--muted); }
+
+  .remove-highlight-btn {
+    padding: 10px 12px;
+    background: rgba(247,106,106,0.1);
+    border: 1px solid rgba(247,106,106,0.2);
+    border-radius: 8px;
+    color: var(--wrong);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .remove-highlight-btn:hover { background: rgba(247,106,106,0.2); }
+
+  .add-highlight-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(124,106,247,0.08);
+    border: 1px dashed rgba(124,106,247,0.3);
+    border-radius: 8px;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 6px;
+  }
+
+  .add-highlight-btn:hover { background: rgba(124,106,247,0.15); border-color: var(--accent); }
+
+  /* SUBMIT BUTTON */
+  .submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .submit-btn:hover { opacity: 0.9; }
+  .submit-btn:active { transform: scale(0.99); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .toast.success {
+    background: rgba(79,221,170,0.15);
+    border: 1px solid rgba(79,221,170,0.4);
+    color: var(--correct);
+  }
+
+  .toast.error {
+    background: rgba(247,106,106,0.15);
+    border: 1px solid rgba(247,106,106,0.4);
+    color: var(--wrong);
+  }
+
+  /* DATA PREVIEW */
+  .preview-section {
+    margin-top: 10px;
+  }
+
+  .preview-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .preview-title span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .preview-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .preview-item:hover { border-color: rgba(124,106,247,0.3); }
+
+  .preview-item-left { flex: 1; min-width: 0; }
+
+  .preview-item-topic {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .preview-item-q {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .delete-item-btn {
+    padding: 6px 10px;
+    background: rgba(247,106,106,0.1);
+    border: 1px solid rgba(247,106,106,0.2);
+    border-radius: 8px;
+    color: var(--wrong);
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .delete-item-btn:hover { background: rgba(247,106,106,0.2); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+  }
+
+  /* NOTE FORM SPECIFIC */
+  /* FIX Bug 4: note color picker replaces the old type picker */
+  .note-color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+  }
+
+  .note-color-option {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .note-color-option:hover { border-color: var(--accent); color: var(--text); }
+  .note-color-option[data-color="purple"].selected { background: rgba(124,106,247,0.15); border-color: var(--accent);  color: var(--accent); }
+  .note-color-option[data-color="yellow"].selected { background: rgba(247,201,72,0.15);  border-color: var(--accent2); color: var(--accent2); }
+  .note-color-option[data-color="green"].selected  { background: rgba(79,221,170,0.15);  border-color: var(--accent3); color: var(--accent3); }
+  .note-color-option[data-color="red"].selected    { background: rgba(247,106,106,0.15); border-color: var(--wrong);   color: var(--wrong); }
+
+  /* Live note preview */
+  .note-preview-card {
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    display: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .note-preview-card.show { display: block; }
+
+  .note-preview-card .note-stripe {
+    position: absolute;
+    left: 0; top: 20%; bottom: 20%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .note-preview-card.color-purple { background: var(--note-purple); border: 1px solid var(--note-purple-border); }
+  .note-preview-card.color-yellow { background: var(--note-yellow); border: 1px solid var(--note-yellow-border); }
+  .note-preview-card.color-green  { background: var(--note-green);  border: 1px solid var(--note-green-border); }
+  .note-preview-card.color-red    { background: var(--note-red);    border: 1px solid var(--note-red-border); }
+
+  .note-preview-card.color-purple .note-stripe { background: var(--accent); }
+  .note-preview-card.color-yellow .note-stripe { background: var(--accent2); }
+  .note-preview-card.color-green  .note-stripe { background: var(--accent3); }
+  .note-preview-card.color-red    .note-stripe { background: var(--wrong); }
+
+  .note-preview-card .note-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .note-preview-card.color-purple .note-tag { background: rgba(124,106,247,0.2); color: #a89cff; }
+  .note-preview-card.color-yellow .note-tag { background: rgba(247,201,72,0.2);  color: #f7c948; }
+  .note-preview-card.color-green  .note-tag { background: rgba(79,221,170,0.2);  color: #4fddaa; }
+  .note-preview-card.color-red    .note-tag { background: rgba(247,106,106,0.2); color: #f76a6a; }
+
+  .note-preview-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .note-preview-content {
+    font-size: 13.5px;
+    color: rgba(232,232,240,0.8);
+    line-height: 1.75;
+  }
+
+  .output-box {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #b8c4e0;
+    line-height: 1.8;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-top: 16px;
+  }
+
+  .copy-output-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+  }
+
+  .copy-output-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .admin-header, .admin-tabs, .admin-main { padding-left: 20px; padding-right: 20px; }
+  }
+
+  /* ── LOGIN SCREEN ── */
+  #loginScreen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  #loginScreen::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,106,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,106,247,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .login-box {
+    position: relative;
+    z-index: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 44px;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+
+  .login-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+
+  .login-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(124,106,247,0.1);
+    border: 1px solid rgba(124,106,247,0.3);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .login-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .login-title span {
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .login-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .login-input-wrap {
+    position: relative;
+    width: 100%;
+    margin-bottom: 14px;
+  }
+
+  .login-input-wrap .lock-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  #passwordInput {
+    width: 100%;
+    padding: 14px 16px 14px 46px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    outline: none;
+    letter-spacing: 4px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  #passwordInput::placeholder {
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  #passwordInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124,106,247,0.12);
+  }
+
+  #passwordInput.shake {
+    animation: shake 0.4s ease;
+    border-color: var(--wrong);
+    box-shadow: 0 0 0 3px rgba(247,106,106,0.12);
+  }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%      { transform: translateX(-8px); }
+    40%      { transform: translateX(8px); }
+    60%      { transform: translateX(-5px); }
+    80%      { transform: translateX(5px); }
+  }
+
+  .login-error {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--wrong);
+    margin-bottom: 14px;
+    min-height: 18px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .login-error.show { opacity: 1; }
+
+  .login-attempts {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    text-align: center;
+    min-height: 16px;
+  }
+
+  .login-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .login-btn:hover {
+    opacity: 0.92;
+    box-shadow: 0 6px 24px rgba(124,106,247,0.35);
+    transform: translateY(-1px);
+  }
+
+  .login-btn:active { transform: scale(0.98); }
+
+  .login-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .login-locked {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--wrong);
+    text-align: center;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: rgba(247,106,106,0.08);
+    border: 1px solid rgba(247,106,106,0.2);
+    border-radius: 10px;
+    display: none;
+  }
+
+  /* Hide admin content until logged in */
+  #adminContent { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════════ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-icon">🔐</div>
+    <div class="login-tag">// ADMIN_PORTAL</div>
+    <div class="login-title">Vault <span>Access</span></div>
+    <p class="login-sub">Sirf tum hi andar aa sakte ho 😤</p>
+
+    <div class="login-input-wrap">
+      <span class="lock-icon">🔑</span>
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="Enter password..."
+        autocomplete="off"
+        maxlength="32"
+      >
+    </div>
+
+    <div class="login-error" id="loginError">❌ Wrong password, try again.</div>
+    <div class="login-attempts" id="loginAttempts"></div>
+
+    <button class="login-btn" id="loginBtn">Unlock Portal →</button>
+    <div class="login-locked" id="loginLocked">
+      🔒 Too many wrong attempts. Wait <span id="lockTimer">30</span>s.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ADMIN CONTENT — hidden until logged in
+══════════════════════════════════════════ -->
+<div id="adminContent">
+
+<!-- ADMIN HEADER -->
+<div class="admin-header">
+  <div class="admin-header-left">
+    <div class="header-tag">// ADMIN_PORTAL</div>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.8rem)">Vault <span>Admin</span></h1>
+    <p class="subtitle" style="margin-top:8px">Add questions, notes &amp; manage your vault data.</p>
+  </div>
+  <a href="index.html" class="back-btn">← Back to Vault</a>
+</div>
+
+<!-- TABS -->
+<div class="admin-tabs">
+  <button class="tab-btn active" data-tab="add-question">➕ Add Question</button>
+  <button class="tab-btn" data-tab="add-note">📌 Add Note</button>
+  <button class="tab-btn" data-tab="manage">🗂️ Manage</button>
+</div>
+
+<!-- ADMIN MAIN -->
+<div class="admin-main">
+
+  <!-- ══════════════════════════════════════════
+       TAB 1: ADD QUESTION
+  ══════════════════════════════════════════ -->
+  <div class="tab-panel active" id="tab-add-question">
+
+    <div class="form-card">
+      <div class="form-card-title">Add New Question</div>
+      <div class="form-card-desc">Fill in the details below. Copy the generated code and paste it into the correct topic's <code style="font-family:JetBrains Mono,monospace;font-size:12px;background:rgba(124,106,247,0.1);color:var(--accent);padding:1px 6px;border-radius:4px">questions</code> array inside <code style="font-family:JetBrains Mono,monospace;font-size:12px;background:rgba(124,106,247,0.1);color:var(--accent);padding:1px 6px;border-radius:4px">data.js</code>.</div>
+
+      <!-- TOPIC -->
+      <div class="form-row">
+        <label>Topic</label>
+        <div style="display:flex;gap:10px">
+          <select id="q-topic-select" style="flex:1">
+            <option value="">— Select existing topic —</option>
+          </select>
+          <span style="display:flex;align-items:center;color:var(--muted);font-size:13px;white-space:nowrap">or</span>
+          <input type="text" id="q-topic-new" placeholder="New topic name (e.g. Flexbox)" style="flex:1">
+        </div>
+      </div>
+
+      <!-- QUESTION TEXT -->
+      <div class="form-row">
+        <label>Question Title</label>
+        <input type="text" id="q-title" placeholder="e.g. What is the final box width when box-sizing: border-box?">
+      </div>
+
+      <!-- STATUS + SEARCH KEYWORDS -->
+      <div class="form-two-col">
+        <div class="form-row">
+          <label>Status</label>
+          <select id="q-status">
+            <option value="correct">✅ Correct</option>
+            <option value="fixed">🔧 Fixed</option>
+            <option value="partial">⚠️ Partial</option>
+            <option value="wrong">❌ Wrong</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Search Keywords / Tags</label>
+          <input type="text" id="q-keywords" placeholder="e.g. border-box padding width calculation">
+        </div>
+      </div>
+
+      <!-- CODE SNIPPET -->
+      <div class="form-row">
+        <label>Code Snippet (CSS)</label>
+        <textarea id="q-code" placeholder=".box {&#10;  width: 200px;&#10;  padding: 20px;&#10;  box-sizing: border-box;&#10;}" style="min-height:120px"></textarea>
+      </div>
+
+      <!-- ANSWER TEXT -->
+      <div class="form-row">
+        <label>Answer / Explanation <span style="color:var(--muted);font-size:11px;font-weight:400">(optional — use blocks below instead)</span></label>
+        <textarea id="q-answer" placeholder="Write the main answer or explanation here..."></textarea>
+      </div>
+
+      <!-- CALC BLOCK -->
+      <div class="form-row">
+        <label>Calculation Block <span style="color:var(--muted);font-size:11px;font-weight:400">(optional)</span></label>
+        <textarea id="q-calc" placeholder="200 - (20+20) - (10+10) = 140px&#10;Final box = 200px"></textarea>
+      </div>
+
+      <!-- HIGHLIGHT ROWS (now called Block Lines, matching data.js "blocks" schema) -->
+      <div class="highlight-inputs-title">Answer Blocks</div>
+      <div id="highlightRows"></div>
+      <button class="add-highlight-btn" id="addHighlightBtn">+ Add Block Line</button>
+
+      <!-- GENERATE BUTTON -->
+      <button class="submit-btn" id="generateBtn">⚡ Generate data.js Entry</button>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="form-card" id="outputCard" style="display:none">
+      <div class="form-card-title">📋 Generated Code</div>
+      <div class="form-card-desc">Copy this and paste it into the correct topic's <code style="font-family:JetBrains Mono,monospace;font-size:12px;background:rgba(124,106,247,0.1);color:var(--accent);padding:1px 6px;border-radius:4px">questions</code> array inside <code style="font-family:JetBrains Mono,monospace;font-size:12px;background:rgba(124,106,247,0.1);color:var(--accent);padding:1px 6px;border-radius:4px">data.js</code>.</div>
+      <div class="output-box" id="outputBox"></div>
+      <button class="copy-output-btn" id="copyOutputBtn">📋 Copy to Clipboard</button>
+    </div>
+
+  </div><!-- end tab-add-question -->
+
+
+  <!-- ══════════════════════════════════════════
+       TAB 2: ADD NOTE
+  ══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-add-note">
+
+    <div class="form-card">
+      <div class="form-card-title">Add Important Note</div>
+      <div class="form-card-desc">Important notes appear in a distinct section above the question cards on the vault page.</div>
+
+      <!-- NOTE TITLE -->
+      <div class="form-row">
+        <label>Note Title</label>
+        <input type="text" id="n-title" placeholder="e.g. Margin Collapse Rules">
+      </div>
+
+      <!-- NOTE TAG (topic label shown on the card) -->
+      <div class="form-row">
+        <label>Tag <span style="color:var(--muted);font-size:11px;font-weight:400">(short label shown on card — e.g. Box Model, Margins, Display)</span></label>
+        <input type="text" id="n-tag" placeholder="e.g. Box Model">
+      </div>
+
+      <!-- NOTE COLOR — FIX Bug 4: uses color + pinned, matching data.js schema -->
+      <div class="form-row">
+        <label>Card Color</label>
+        <div class="note-color-grid">
+          <div class="note-color-option selected" data-color="purple">🟣 Purple</div>
+          <div class="note-color-option" data-color="yellow">🟡 Yellow</div>
+          <div class="note-color-option" data-color="green">🟢 Green</div>
+          <div class="note-color-option" data-color="red">🔴 Red</div>
+        </div>
+      </div>
+
+      <!-- PINNED -->
+      <div class="form-row" style="display:flex;align-items:center;gap:12px">
+        <label style="margin-bottom:0;flex-shrink:0">Pin this note?</label>
+        <select id="n-pinned" style="width:auto;padding:8px 14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:Syne,sans-serif;font-size:14px;outline:none">
+          <option value="false">No</option>
+          <option value="true">📌 Yes — show pinned first</option>
+        </select>
+      </div>
+
+      <!-- NOTE CONTENT -->
+      <div class="form-row">
+        <label>Note Content <span style="color:var(--muted);font-size:11px;font-weight:400">(HTML allowed: &lt;code&gt;, &lt;strong&gt;)</span></label>
+        <textarea id="n-content" placeholder="Write the note content here..." style="min-height:110px"></textarea>
+      </div>
+
+      <!-- LIVE PREVIEW -->
+      <div id="notePreviewCard" class="note-preview-card color-purple show">
+        <div class="note-stripe"></div>
+        <div class="note-tag" id="notePreviewTag">Box Model</div>
+        <div class="note-preview-title" id="notePreviewTitle">Note title</div>
+        <div class="note-preview-content" id="notePreviewContent">Note content will appear here...</div>
+      </div>
+
+      <!-- GENERATE -->
+      <button class="submit-btn" id="generateNoteBtn">⚡ Generate data.js Note Entry</button>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="form-card" id="noteOutputCard" style="display:none">
+      <div class="form-card-title">📋 Generated Code</div>
+      <div class="form-card-desc">Copy this and paste it into the <code style="font-family:JetBrains Mono,monospace;font-size:12px;background:rgba(124,106,247,0.1);color:var(--accent);padding:1px 6px;border-radius:4px">notes</code> array inside <code style="font-family:JetBrains Mono,monospace;font-size:12px;background:rgba(124,106,247,0.1);color:var(--accent);padding:1px 6px;border-radius:4px">data.js</code>.</div>
+      <div class="output-box" id="noteOutputBox"></div>
+      <button class="copy-output-btn" id="copyNoteOutputBtn">📋 Copy to Clipboard</button>
+    </div>
+
+  </div><!-- end tab-add-note -->
+
+
+  <!-- ══════════════════════════════════════════
+       TAB 3: MANAGE
+  ══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-manage">
+
+    <div class="form-card">
+      <div class="preview-section">
+        <div class="preview-title">Current Questions <span id="qCount"></span></div>
+        <div id="questionsPreview"></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="preview-section">
+        <div class="preview-title">Important Notes <span id="nCount"></span></div>
+        <div id="notesPreview"></div>
+      </div>
+    </div>
+
+  </div><!-- end tab-manage -->
+
+</div><!-- end admin-main -->
+
+<footer>
+  css_practice_vault · admin portal · <a href="index.html" style="color:var(--accent);text-decoration:none">← back to vault</a>
+</footer>
+
+</div><!-- end adminContent -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+/* ══════════════════════════════════════════
+   AUTH — Password Gate
+   Change ADMIN_PASSWORD to whatever you want
+══════════════════════════════════════════ */
+
+const ADMIN_PASSWORD  = 'Avi@7609';   // 🔑 APNA PASSWORD YAHAN LIKHO
+const SESSION_KEY     = 'vault_admin_auth';
+const MAX_ATTEMPTS    = 5;
+const LOCKOUT_SECONDS = 30;
+
+let attempts = 0;
+let locked   = false;
+let lockInterval = null;
+
+// If already authenticated this session, skip login screen
+if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+  unlockAdmin();
+}
+
+document.getElementById('loginBtn').addEventListener('click', tryLogin);
+document.getElementById('passwordInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') tryLogin();
+});
+
+function tryLogin() {
+  if (locked) return;
+
+  const input = document.getElementById('passwordInput').value;
+
+  if (input === ADMIN_PASSWORD) {
+    // ✅ Correct
+    sessionStorage.setItem(SESSION_KEY, 'true');
+    unlockAdmin();
+  } else {
+    // ❌ Wrong
+    attempts++;
+    const remaining = MAX_ATTEMPTS - attempts;
+
+    const inputEl = document.getElementById('passwordInput');
+    inputEl.value = '';
+    inputEl.classList.remove('shake');
+    void inputEl.offsetWidth; // force reflow for animation restart
+    inputEl.classList.add('shake');
+    setTimeout(() => inputEl.classList.remove('shake'), 400);
+
+    const errEl = document.getElementById('loginError');
+    errEl.classList.add('show');
+
+    if (remaining > 0) {
+      document.getElementById('loginAttempts').textContent =
+        `⚠️ ${remaining} attempt${remaining !== 1 ? 's' : ''} remaining`;
+    }
+
+    if (attempts >= MAX_ATTEMPTS) {
+      startLockout();
+    }
+  }
+}
+
+function startLockout() {
+  locked = true;
+  let secs = LOCKOUT_SECONDS;
+
+  const btn      = document.getElementById('loginBtn');
+  const lockEl   = document.getElementById('loginLocked');
+  const timerEl  = document.getElementById('lockTimer');
+  const inputEl  = document.getElementById('passwordInput');
+  const attEl    = document.getElementById('loginAttempts');
+
+  btn.disabled    = true;
+  inputEl.disabled = true;
+  lockEl.style.display = 'block';
+  attEl.textContent    = '';
+  timerEl.textContent  = secs;
+
+  lockInterval = setInterval(() => {
+    secs--;
+    timerEl.textContent = secs;
+    if (secs <= 0) {
+      clearInterval(lockInterval);
+      locked           = false;
+      attempts         = 0;
+      btn.disabled     = false;
+      inputEl.disabled = false;
+      lockEl.style.display = 'none';
+      document.getElementById('loginError').classList.remove('show');
+      document.getElementById('loginAttempts').textContent = '';
+      inputEl.focus();
+    }
+  }, 1000);
+}
+
+function unlockAdmin() {
+  document.getElementById('loginScreen').style.display  = 'none';
+  document.getElementById('adminContent').style.display = 'block';
+}
+
+/* ══════════════════════════════════════════
+   ADMIN PORTAL — app logic
+   All VAULT_DATA references fixed (was: vaultData)
+══════════════════════════════════════════ */
+
+// ── TABS ──
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'manage') renderManage();
+  });
+});
+
+// ── TOAST ──
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── POPULATE TOPIC DROPDOWN ──
+// FIX Bug 2: was vaultData → VAULT_DATA
+function populateTopicDropdown() {
+  const sel = document.getElementById('q-topic-select');
+  sel.innerHTML = '<option value="">— Select existing topic —</option>';
+  if (typeof VAULT_DATA !== 'undefined') {
+    VAULT_DATA.topics.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t.id;
+      opt.textContent = t.title;
+      sel.appendChild(opt);
+    });
+  }
+}
+populateTopicDropdown();
+
+// ── HIGHLIGHT / BLOCK ROWS ──
+let highlightCount = 0;
+
+function addHighlightRow(type = 'correct', content = '') {
+  highlightCount++;
+  const container = document.getElementById('highlightRows');
+  const row = document.createElement('div');
+  row.className = 'highlight-row';
+  row.dataset.id = highlightCount;
+  row.innerHTML = `
+    <select class="highlight-type-select">
+      <option value="correct" ${type==='correct'?'selected':''}>✅ Correct</option>
+      <option value="wrong"   ${type==='wrong'  ?'selected':''}>❌ Wrong</option>
+      <option value="rule"    ${type==='rule'   ?'selected':''}>⚠️ Rule</option>
+      <option value="tip"     ${type==='tip'    ?'selected':''}>💡 Tip</option>
+      <option value="text"    ${type==='text'   ?'selected':''}>📝 Text</option>
+      <option value="calc"    ${type==='calc'   ?'selected':''}>🔢 Calc</option>
+      <option value="label"   ${type==='label'  ?'selected':''}>🏷️ Label</option>
+    </select>
+    <textarea class="highlight-text-input" placeholder="Block content...">${content}</textarea>
+    <button class="remove-highlight-btn" onclick="this.parentElement.remove()">✕</button>
+  `;
+  container.appendChild(row);
+}
+
+document.getElementById('addHighlightBtn').addEventListener('click', () => addHighlightRow());
+// Start with one row
+addHighlightRow();
+
+// ── GENERATE QUESTION CODE ──
+// FIX Bug 3: output uses "blocks" + "content" to match data.js schema (was: highlights + text)
+document.getElementById('generateBtn').addEventListener('click', () => {
+  const topicSel = document.getElementById('q-topic-select').value.trim();
+  const topicNew = document.getElementById('q-topic-new').value.trim();
+  const topic    = topicNew || topicSel;
+  const title    = document.getElementById('q-title').value.trim();
+  const status   = document.getElementById('q-status').value;
+  const keywords = document.getElementById('q-keywords').value.trim();
+  const code     = document.getElementById('q-code').value.trim();
+  const answer   = document.getElementById('q-answer').value.trim();
+  const calc     = document.getElementById('q-calc').value.trim();
+
+  if (!title) { showToast('⚠️ Question title is required', 'error'); return; }
+  if (!topic) { showToast('⚠️ Select or enter a topic', 'error'); return; }
+
+  // Collect blocks — FIX: using "content" key to match data.js schema
+  const blocks = [];
+
+  // If user filled the plain answer textarea, prepend it as a text block
+  if (answer) blocks.push({ type: 'text', content: answer });
+
+  // If user filled the calc textarea, add calc block
+  if (calc) blocks.push({ type: 'calc', content: calc });
+
+  // Collect highlight rows as blocks
+  document.querySelectorAll('.highlight-row').forEach(row => {
+    const type    = row.querySelector('.highlight-type-select').value;
+    const content = row.querySelector('.highlight-text-input').value.trim();
+    if (content) blocks.push({ type, content });
+  });
+
+  // Parse tags from keywords field
+  const tags = keywords
+    ? keywords.split(/[\s,]+/).filter(Boolean).map(t => t.toLowerCase())
+    : [];
+
+  // Build JS object string — matches data.js question schema exactly
+  let out = `{\n`;
+  out += `  id: "q${Date.now()}",\n`;
+  out += `  status: "${status}",\n`;
+  out += `  text: "${escStr(title)}",\n`;
+  if (tags.length) out += `  tags: ${JSON.stringify(tags)},\n`;
+  if (code) out += `  code: \`${code}\`,\n`;
+  if (blocks.length) {
+    out += `  blocks: [\n`;
+    blocks.forEach(b => {
+      out += `    { type: "${b.type}", content: "${escStr(b.content)}" },\n`;
+    });
+    out += `  ],\n`;
+  }
+  out += `}`;
+
+  const topicComment = topicNew
+    ? `// ⚠️  New topic "${topicNew}" — add this to VAULT_DATA.topics first:\n// { id: "${topicNew.toLowerCase().replace(/\s+/g,'-')}", title: "⚔️ ${topicNew}", questions: [] }\n// Then paste the question object into that topic's questions array:\n\n`
+    : `// Paste inside VAULT_DATA.topics → id:"${topic}" → questions: [ ...here... ]\n\n`;
+
+  document.getElementById('outputBox').textContent = topicComment + out;
+  document.getElementById('outputCard').style.display = 'block';
+  document.getElementById('outputCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('✅ Code generated!');
+});
+
+// ── GENERATE NOTE CODE ──
+// FIX Bug 4: output uses color + tag + pinned, matching data.js notes schema (was: type)
+document.getElementById('generateNoteBtn').addEventListener('click', () => {
+  const title   = document.getElementById('n-title').value.trim();
+  const content = document.getElementById('n-content').value.trim();
+  const tag     = document.getElementById('n-tag').value.trim();
+  const color   = document.querySelector('.note-color-option.selected')?.dataset.color || 'purple';
+  const pinned  = document.getElementById('n-pinned').value === 'true';
+
+  if (!title)   { showToast('⚠️ Note title is required', 'error'); return; }
+  if (!content) { showToast('⚠️ Note content is required', 'error'); return; }
+
+  // Build object matching data.js notes schema exactly
+  let out = `{\n`;
+  out += `  id: "note${Date.now()}",\n`;
+  out += `  title: "${escStr(title)}",\n`;
+  out += `  tag: "${escStr(tag || 'Note')}",\n`;
+  out += `  color: "${color}",\n`;
+  out += `  content: "${escStr(content)}",\n`;
+  out += `  pinned: ${pinned},\n`;
+  out += `}`;
+
+  const header = `// Paste inside VAULT_DATA.notes array in data.js:\n\n`;
+  document.getElementById('noteOutputBox').textContent = header + out;
+  document.getElementById('noteOutputCard').style.display = 'block';
+  document.getElementById('noteOutputCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('✅ Note code generated!');
+});
+
+// ── NOTE COLOR PICKER (live preview) ──
+document.querySelectorAll('.note-color-option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    document.querySelectorAll('.note-color-option').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+    updateNotePreview();
+  });
+});
+
+document.getElementById('n-title').addEventListener('input', updateNotePreview);
+document.getElementById('n-tag').addEventListener('input', updateNotePreview);
+document.getElementById('n-content').addEventListener('input', updateNotePreview);
+
+function updateNotePreview() {
+  const color   = document.querySelector('.note-color-option.selected')?.dataset.color || 'purple';
+  const title   = document.getElementById('n-title').value   || 'Note title';
+  const tag     = document.getElementById('n-tag').value     || 'Tag';
+  const content = document.getElementById('n-content').value || 'Note content will appear here...';
+  const card    = document.getElementById('notePreviewCard');
+
+  // Remove all color classes then add correct one
+  card.className = `note-preview-card color-${color} show`;
+  document.getElementById('notePreviewTag').textContent     = tag;
+  document.getElementById('notePreviewTitle').textContent   = title;
+  document.getElementById('notePreviewContent').textContent = content;
+}
+
+// ── COPY BUTTONS ──
+document.getElementById('copyOutputBtn').addEventListener('click', () => {
+  copyText(document.getElementById('outputBox').textContent);
+});
+document.getElementById('copyNoteOutputBtn').addEventListener('click', () => {
+  copyText(document.getElementById('noteOutputBox').textContent);
+});
+
+function copyText(text) {
+  navigator.clipboard.writeText(text)
+    .then(() => showToast('📋 Copied to clipboard!'))
+    .catch(() => showToast('❌ Copy failed', 'error'));
+}
+
+// ── MANAGE TAB ──
+// FIX Bug 2: was vaultData → VAULT_DATA (3 occurrences fixed below)
+function renderManage() {
+  if (typeof VAULT_DATA === 'undefined') {
+    document.getElementById('questionsPreview').innerHTML = '<div class="empty-state">data.js not loaded or VAULT_DATA not found.</div>';
+    return;
+  }
+
+  // Questions
+  const qPrev = document.getElementById('questionsPreview');
+  const allQs = [];
+  VAULT_DATA.topics.forEach(t => {
+    (t.questions || []).forEach(q => allQs.push({ topic: t.title, q }));
+  });
+  document.getElementById('qCount').textContent = `(${allQs.length})`;
+
+  if (!allQs.length) {
+    qPrev.innerHTML = '<div class="empty-state">No questions yet. Add some from the Add Question tab!</div>';
+  } else {
+    qPrev.innerHTML = allQs.map(({ topic, q }) => `
+      <div class="preview-item">
+        <div class="preview-item-left">
+          <div class="preview-item-topic">${topic}</div>
+          <div class="preview-item-q">${q.text}</div>
+        </div>
+        <span class="status-badge status-${q.status}" style="flex-shrink:0">${statusLabel(q.status)}</span>
+      </div>
+    `).join('');
+  }
+
+  // Notes — FIX: reads from VAULT_DATA.notes (not .importantNotes which didn't exist)
+  const nPrev = document.getElementById('notesPreview');
+  const notes = VAULT_DATA.notes || [];
+  document.getElementById('nCount').textContent = `(${notes.length})`;
+
+  if (!notes.length) {
+    nPrev.innerHTML = '<div class="empty-state">No important notes yet. Add some from the Add Note tab!</div>';
+  } else {
+    nPrev.innerHTML = notes.map(n => `
+      <div class="preview-item">
+        <div class="preview-item-left">
+          <div class="preview-item-topic">${n.tag || 'NOTE'}${n.pinned ? ' · 📌 PINNED' : ''}</div>
+          <div class="preview-item-q">${n.title}</div>
+        </div>
+        <span class="note-tag note-card ${n.color || 'purple'}" style="padding:3px 10px;border-radius:6px;font-size:10px">${n.color || 'note'}</span>
+      </div>
+    `).join('');
+  }
+}
+
+// ── HELPERS ──
+function escStr(s) {
+  return String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
+}
+
+function statusLabel(s) {
+  const map = { correct: '✅ CORRECT', fixed: '🔧 FIXED', partial: '⚠️ PARTIAL', wrong: '❌ WRONG' };
+  return map[s] || s;
+}
+</script>
+</body>
+</html>
